@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="20" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.InventoryController" style="-fx-background-color: white;">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="📦 Equipment Inventory Management" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <TextField fx:id="txtSearch" promptText="Search by Brand or Model..." prefWidth="300"/>
+        <ComboBox fx:id="cmbCategory" promptText="Category"/>
+        <ComboBox fx:id="cmbStatus" promptText="Status"/>
+        <Button text="🔍 Search" onAction="#handleSearch" style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="+ Add New Equipment" onAction="#openAddForm" style="-fx-background-color: #2ecc71; -fx-text-fill: white;"/>
+    </HBox>
+
+    <TableView fx:id="tblInventory" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colCategory" text="Category" prefWidth="120"/>
+            <TableColumn fx:id="colBrand" text="Brand" prefWidth="120"/>
+            <TableColumn fx:id="colModel" text="Model" prefWidth="150"/>
+            <TableColumn fx:id="colPrice" text="Daily Price" prefWidth="100"/>
+            <TableColumn fx:id="colStatus" text="Status" prefWidth="120"/>
+        </columns>
+    </TableView>
+</VBox>

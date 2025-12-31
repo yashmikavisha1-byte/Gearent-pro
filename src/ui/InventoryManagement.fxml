@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox prefHeight="600.0" prefWidth="715.0" spacing="20.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.InventoryController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label text="Equipment Inventory">
+                    <font>
+                        <Font name="System Bold" size="24.0" />
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#btnAddEquipmentOnAction" style="-fx-background-color: #27ae60;" text="+ Add Equipment" textFill="WHITE" />
+            </children>
+        </HBox>
+
+        <HBox spacing="10.0" style="-fx-background-color: #f8f9fa; -fx-padding: 10; -fx-border-color: #dee2e6; -fx-border-radius: 5;">
+            <children>
+                <TextField fx:id="txtSearch" prefWidth="200.0" promptText="Search Brand/Model..." />
+                <ComboBox fx:id="cmbCategory" prefWidth="150.0" promptText="Category" />
+                <ComboBox fx:id="cmbStatus" prefWidth="120.0" promptText="Status" />
+                <Button onAction="#btnFilterOnAction" style="-fx-background-color: #34495e;" text="Filter" textFill="WHITE" />
+                <Button onAction="#btnClearOnAction" style="-fx-background-color: transparent; -fx-border-color: #bdc3c7;" text="Clear" />
+            </children>
+        </HBox>
+
+        <TableView fx:id="tblInventory" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" prefWidth="60.0" text="ID" />
+                <TableColumn fx:id="colCategory" prefWidth="120.0" text="Category" />
+                <TableColumn fx:id="colBrand" prefWidth="120.0" text="Brand" />
+                <TableColumn fx:id="colModel" prefWidth="150.0" text="Model" />
+                <TableColumn fx:id="colPrice" prefWidth="100.0" text="Base Price" />
+                <TableColumn fx:id="colStatus" prefWidth="120.0" text="Status" />
+            </columns>
+        </TableView>
+    </children>
+</VBox>

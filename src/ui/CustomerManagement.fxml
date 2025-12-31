@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox prefHeight="600.0" prefWidth="715.0" spacing="20.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.CustomerController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label text="👥 Customer Management">
+                    <font>
+                        <Font name="System Bold" size="24.0" />
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#btnAddCustomerOnAction" style="-fx-background-color: #27ae60;" text="+ New Customer" textFill="WHITE" />
+            </children>
+        </HBox>
+
+        <HBox spacing="10.0" style="-fx-background-color: #f8f9fa; -fx-padding: 10; -fx-border-color: #dee2e6; -fx-border-radius: 5;">
+            <children>
+                <TextField fx:id="txtSearch" prefWidth="300.0" promptText="Search by Name, NIC or Phone..." />
+                <Button onAction="#btnSearchOnAction" style="-fx-background-color: #34495e;" text="Search" textFill="WHITE" />
+            </children>
+        </HBox>
+
+        <TableView fx:id="tblCustomers" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" prefWidth="60.0" text="ID" />
+                <TableColumn fx:id="colName" prefWidth="180.0" text="Full Name" />
+                <TableColumn fx:id="colNic" prefWidth="120.0" text="NIC" />
+                <TableColumn fx:id="colContact" prefWidth="120.0" text="Contact" />
+                <TableColumn fx:id="colLevel" prefWidth="120.0" text="Membership" />
+            </columns>
+        </TableView>
+    </children>
+</VBox>

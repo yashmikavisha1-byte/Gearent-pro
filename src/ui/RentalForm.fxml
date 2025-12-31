@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: #f4f7f6;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.RentalController">
+    <children>
+        <VBox spacing="20.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="15.0">
+                    <children>
+                        <Button onAction="#btnBackOnAction" style="-fx-background-color: #607D8B;" text="← Back" textFill="WHITE" />
+                        <Label text="Issue New Equipment Rental">
+                            <font>
+                                <Font name="System Bold" size="24.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </HBox>
+
+                <Separator prefWidth="200.0" />
+
+                <GridPane hgap="15.0" vgap="15.0">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="200.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="200.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                    <children>
+                        <Label text="Branch:" />
+                        <ComboBox fx:id="cmbBranch" maxWidth="Infinity" promptText="Select Branch" GridPane.columnIndex="1" />
+
+                        <Label text="Customer ID:" GridPane.columnIndex="2" />
+                        <TextField fx:id="txtCustomerId" promptText="Enter ID" GridPane.columnIndex="3" />
+
+                        <Label text="Equipment:" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="cmbEquipment" maxWidth="Infinity" promptText="Select Item" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label text="Start Date:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                        <DatePicker fx:id="dtpStart" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                        <Label text="End Date:" GridPane.rowIndex="2" />
+                        <DatePicker fx:id="dtpEnd" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <Button onAction="#btnCalculateOnAction" maxWidth="Infinity" style="-fx-background-color: #FF9800;" text="Calculate Cost" textFill="WHITE" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                    </children>
+                </GridPane>
+
+                <Separator prefWidth="200.0" />
+
+                <VBox spacing="10.0" style="-fx-background-color: #ffffff; -fx-padding: 15; -fx-border-color: #ddd; -fx-border-radius: 5;">
+                    <children>
+                        <HBox spacing="50.0">
+                            <children>
+                                <VBox>
+                                    <Label text="Security Deposit:" textFill="#7f8c8d" />
+                                    <Label fx:id="lblDeposit" text="Rs. 0.00">
+                                        <font><Font name="System Bold" size="20.0" /></font>
+                                    </Label>
+                                </VBox>
+                                <VBox>
+                                    <Label text="Estimated Rental Fee:" textFill="#7f8c8d" />
+                                    <Label fx:id="lblTotal" text="Rs. 0.00" textFill="#2ecc71">
+                                        <font><Font name="System Bold" size="20.0" /></font>
+                                    </Label>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <HBox alignment="CENTER_RIGHT" spacing="15.0">
+                    <children>
+                        <Button fx:id="btnPlaceOrder" onAction="#btnPlaceOrderOnAction" prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: #4CAF50;" text="Confirm &amp; Place Order" textFill="WHITE">
+                            <font><Font name="System Bold" size="14.0" /></font>
+                        </Button>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

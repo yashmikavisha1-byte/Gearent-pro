@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="600.0" prefWidth="850.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ReportController">
+    <children>
+        <VBox spacing="20.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+            <children>
+                <Label text="Business Performance Reports" textFill="#2980b9">
+                    <font><Font name="System Bold" size="26.0" /></font>
+                </Label>
+
+                <HBox spacing="20.0">
+                    <children>
+                        <VBox style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label text="Total Revenue" />
+                                <Label fx:id="lblTotalRevenue" text="RS. 0.00" textFill="#2ecc71">
+                                    <font><Font name="System Bold" size="24.0" /></font>
+                                </Label>
+                            </children>
+                        </VBox>
+                        <VBox style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label text="Active Rentals" />
+                                <Label fx:id="lblActiveRentals" text="0" textFill="#e67e22">
+                                    <font><Font name="System Bold" size="24.0" /></font>
+                                </Label>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <BarChart fx:id="revenueChart" VBox.vgrow="ALWAYS">
+                    <xAxis><CategoryAxis side="BOTTOM" label="Rental ID" /></xAxis>
+                    <yAxis><NumberAxis side="LEFT" label="Revenue (RS)" /></yAxis>
+                </BarChart>
+
+                <Button onAction="#btnBackOnAction" prefWidth="100.0" text="Back" />
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>
